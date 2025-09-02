@@ -1,0 +1,258 @@
+#first-section {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100vh;
+}
+
+.section-hero {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+    border-radius: var(--bordes);
+    width: 80%;
+    height: 60%;
+}
+
+.container-image {
+    width: 50%;
+    height: 100%;
+    margin: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.image-house {
+    width: 100%;
+    height: 85%;
+    border-radius: var(--bordes);
+    margin: 1rem;
+    object-fit: cover;
+}
+
+.container-text {
+    width: 50%;
+}
+
+.title-hero {
+    font-size: 2.5rem;
+    line-height: 1.2;
+    color: var(--primary-color);
+    font-weight: bold;
+    margin: 1rem;
+}
+
+.list-item {
+    font-size: 1.2rem;
+    color: var(--secondary-color);
+    margin: 1rem;
+    list-style: number;
+}
+
+#second-section {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: auto;
+}
+
+.formulario-contacto {
+    width: 100%;
+    max-width: 800px;
+    display: none;
+}
+
+.form-step {
+    border: none;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 500px;
+}
+
+.title-form {
+    color: var(--tertiary-color);
+    font-size: 2rem;
+    text-align: center;
+    padding: 2rem;
+}
+
+.office-title {
+    color: var(--primary-color);
+    font-weight: bold;
+    margin: 1rem;
+    padding: 0 1rem;
+    display: block;
+}
+
+.input-field {
+    max-width: 500px;
+    width: 100%;
+    padding: 1rem;
+    margin: 1rem;
+    border-radius: var(--bordes);
+    border: 1px solid var(--secondary-color);
+    background-color: rgba(17, 25, 40, 0.05);
+}
+
+#place-picker-container {
+    width: 500px;
+}
+
+.place-picker {
+    width: 100%;
+    height: 50px;
+}
+
+.main-button {
+    backdrop-filter: blur(5px) saturate(200%);
+    -webkit-backdrop-filter: blur(5px) saturate(200%);
+    background-color: rgba(17, 25, 40, 0.15);
+    border-radius: var(--bordes);
+    border: 1px solid rgba(255, 255, 255, 0.125);
+    color: var(--primary-color);
+    padding: 1rem;
+    font-size: 1rem;
+    cursor: pointer;
+    margin: 1rem;
+}
+
+.main-button {
+    background-color: rgba(17, 25, 40, 0.25);
+}
+
+.form-step {
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.form-step.active {
+    display: block;
+}
+
+.form-nav {
+    display: flex;
+    justify-content: space-between;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.alert-success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+/* En pantallas pequeñas */
+@media (max-width: 768px) {
+    .navbar {
+        width: 90%;
+        left: 5%;
+    }
+
+    .toggle {
+        display: block;
+        cursor: pointer;
+    }
+
+    .navbar-links {
+        display: none;
+        flex-direction: column;
+        gap: 3rem;
+        position: fixed;
+        justify-content: center;
+        top: 120%;
+        left: 0;
+        width: 100%;
+        background-color: var(--secondary-color);
+        padding: 1rem;
+        border-radius: var(--bordes);
+        text-align: center;
+        height: 500px;
+    }
+
+    .navbar-link {
+        font-size: 1.3rem;
+    }
+
+    .navbar-links.active {
+        display: flex;
+    }
+
+    .social-network-button {
+        display: none;
+    }
+
+    #first-section {
+        padding-top: 4rem;
+    }
+
+    .section-hero {
+        flex-direction: column;
+        height: 90%;
+        padding: 0.5rem;
+    }
+
+    .container-image {
+        width: 90%;
+        height: 100%;
+        flex-direction: column;
+    }
+
+    .image-house {
+        width: 100%;
+        height: 100%;
+    }
+
+    .container-text {
+        width: 85%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .title-hero {
+        font-size: 1.9rem;
+    }
+
+    .list-item {
+        font-size: 0.9rem;
+    }
+
+    #second-section {
+        height: 75vh;
+    }
+
+    .formulario-contacto {
+        width: 95%;
+        max-width: 350px;
+    }
+
+    .input-field {
+        font-size: 1rem;
+    }
+
+    .footer-columns {
+        display: flex;
+        flex-direction: column;
+    }
+}

@@ -1,61 +1,406 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Cargatel — Sitio Web
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+> Sitio web corporativo de Cargatel, empresa de logística, fletes y mudanzas en León, Guanajuato, México. Construido con Laravel 12 + MySQL 8.4 + Vite 7.
 
-## About Laravel
+[![Laravel](https://img.shields.io/badge/Laravel-12.x-ff2d20?logo=laravel)](https://laravel.com/)
+[![PHP](https://img.shields.io/badge/PHP-8.3-777bb4?logo=php)](https://www.php.net/)
+[![Vite](https://img.shields.io/badge/Vite-7.x-646cff?logo=vite)](https://vitejs.dev/)
+[![MySQL](https://img.shields.io/badge/MySQL-8.4-4479a1?logo=mysql)](https://www.mysql.com/)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+**Producción:** [https://cargatel.com.mx](https://cargatel.com.mx)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+---
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Tabla de contenidos
 
-## Learning Laravel
+- [Acerca del proyecto](#acerca-del-proyecto)
+- [Características](#características)
+- [Arquitectura](#arquitectura)
+- [Tecnologías](#tecnologías)
+- [Estructura del proyecto](#estructura-del-proyecto)
+- [Requisitos previos](#requisitos-previos)
+- [Instalación](#instalación)
+- [Uso](#uso)
+- [Rutas](#rutas)
+- [Base de datos](#base-de-datos)
+- [Correo](#correo)
+- [Sitemap](#sitemap)
+- [Variables de entorno](#variables-de-entorno)
+- [Despliegue](#despliegue)
+- [Seguridad](#seguridad)
+- [Contribución](#contribución)
+- [Licencia](#licencia)
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+---
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+## Acerca del proyecto
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+El sitio web de **Cargatel** presenta los servicios de logística, fletes y mudanzas de la empresa, con más de 25 años de experiencia en traslados locales y foráneos dentro de la República Mexicana.
 
-## Laravel Sponsors
+### Funcionalidades principales
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+- **Página principal** — Servicios, flota, propuesta de valor y llamados a la acción
+- **Cotización en línea** — Formulario de solicitud con envío de correo al cliente y copia a ventas
+- **Flota** — Información de unidades, GPS, control de temperatura y conductores certificados
+- **Servicios** — Detalle de fletes, mudanzas, volado de muebles y renta de unidades con operador
+- **Nosotros** — Historia, experiencia y formulario de contacto
+- **SEO** — Metadatos, Open Graph, favicons y sitemap XML generado por Artisan
 
-### Premium Partners
+---
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+## Características
 
-## Contributing
+- Formularios validados en servidor con mensajes de éxito
+- Envío de correo mediante `Mail` de Laravel (cotizaciones y contacto)
+- Vistas Blade por página con CSS y JavaScript propios
+- Diseño responsive con menú móvil accesible
+- Fuente local `Sen` sin dependencia de Google Fonts
+- Assets procesados con Vite (CSS por página y JS por módulo)
+- Sitemap generado con `spatie/laravel-sitemap`
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+---
 
-## Code of Conduct
+## Arquitectura
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+El proyecto sigue el patrón **MVC de Laravel** con renderizado en servidor mediante Blade:
 
-## Security Vulnerabilities
+```text
+Navegador → Laravel (routes/web.php)
+    → Controlador → Vista Blade (components/layout.blade.php)
+    → Vite (CSS/JS) → MySQL (sesiones, caché, colas)
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### Flujo de datos
 
-## License
+```text
+Laravel
+    ├── Blade (vistas por página)
+    ├── Controladores (Home, Cotización, Flota, Servicios, Nosotros)
+    ├── Mail (CotizacionMail + plantillas de correo)
+    ├── Vite (CSS/JS por página)
+    └── MySQL (sesiones, caché, colas y tablas del negocio)
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+---
+
+## Tecnologías
+
+### Backend
+
+| Tecnología | Versión | Propósito |
+|------------|---------|-----------|
+| PHP | ^8.2 (Docker 8.3) | Lenguaje del servidor |
+| Laravel | ^12.0 | Framework backend |
+| MySQL | 8.4 | Base de datos |
+| spatie/laravel-sitemap | ^7.3 | Generación del sitemap |
+
+### Frontend
+
+| Tecnología | Versión | Propósito |
+|------------|---------|-----------|
+| Vite | ^7.0.4 | Build tool y HMR |
+| laravel-vite-plugin | ^2.0.0 | Integración Vite + Laravel |
+| CSS propio | — | Estilos base y por página |
+| JavaScript (vanilla) | — | Menú, inicio, cotización y flota |
+
+### Infraestructura
+
+| Tecnología | Propósito |
+|------------|-----------|
+| Docker + Docker Compose | Desarrollo containerizado |
+| phpMyAdmin 5.2.3 | Administración de MySQL |
+| MySQL 8.4.3 | Base de datos local |
+
+---
+
+## Estructura del proyecto
+
+```text
+Cargatel/
+├── app/
+│   ├── Console/Commands/
+│   │   └── GenerateSitemap.php        # Comando Artisan sitemap:generate
+│   ├── Http/Controllers/
+│   │   ├── HomeController.php
+│   │   ├── CotizacionController.php
+│   │   ├── FlotaController.php
+│   │   ├── ServiciosController.php
+│   │   └── NosotrosController.php
+│   ├── Mail/
+│   │   └── CotizacionMail.php
+│   ├── Models/
+│   │   ├── Cotizacion.php
+│   │   ├── Nosotros.php
+│   │   └── User.php
+│   └── View/Components/
+│       └── Layout.php
+├── database/
+│   └── migrations/
+│       ├── 0001_01_01_000000_create_users_table.php
+│       ├── 0001_01_01_000001_create_cache_table.php
+│       ├── 0001_01_01_000002_create_jobs_table.php
+│       ├── 2025_08_21_204319_create_cotizacions_table.php
+│       └── 2025_08_21_204330_create_nosotros_table.php
+├── public/
+│   ├── icons/                          # Favicons y logotipo SVG
+│   ├── image/                          # Imágenes del sitio
+│   ├── video/                          # Video institucional
+│   ├── sitemap.xml                     # Sitemap generado
+│   └── robots.txt
+├── resources/
+│   ├── css/
+│   │   ├── app.css                     # Estilos base y fuente Sen
+│   │   └── pages/                      # home, cotizacion, flota, servicios, nosotros
+│   ├── fonts/Sen/                      # Fuente variable local
+│   ├── js/
+│   │   ├── app.js
+│   │   ├── bootstrap.js
+│   │   ├── inicio.js
+│   │   ├── menu.js
+│   │   ├── cotizacion.js
+│   │   └── flota.js
+│   └── views/
+│       ├── components/layout.blade.php # Shell HTML, metadatos y navegación
+│       ├── home/index.blade.php
+│       ├── cotizacion/index.blade.php
+│       ├── flota/index.blade.php
+│       ├── servicios/index.blade.php
+│       ├── nosotros/index.blade.php
+│       └── emails/
+│           ├── contact.blade.php
+│           └── cotizacion.blade.php
+├── routes/web.php                      # Rutas públicas
+├── Dockerfile                          # PHP 8.3-fpm + Node 24
+├── docker-compose.yml                  # app, mysql y phpmyadmin
+├── artisan
+├── composer.json
+├── package.json
+└── vite.config.js
+```
+
+---
+
+## Requisitos previos
+
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) (incluye Docker Compose)
+
+Para ejecución sin Docker (opcional): PHP ≥ 8.2, Composer 2, Node.js ≥ 18, npm y MySQL 8.
+
+---
+
+## Instalación
+
+### Desarrollo local con Docker
+
+```bash
+# 1. Clonar
+git clone <url-del-repositorio> Cargatel
+cd Cargatel
+
+# 2. Configurar entorno
+cp .env.example .env
+```
+
+Revisa `.env`. Los valores por defecto de `.env.example` deben estar alineados con `docker-compose.yml`:
+
+```env
+APP_URL=http://localhost:8000
+
+DB_CONNECTION=mysql
+DB_HOST=mysql
+DB_PORT=3306
+DB_DATABASE=cargatel
+DB_USERNAME=root
+DB_PASSWORD=root
+```
+
+```bash
+# 3. Levantar contenedores (construye la imagen, instala dependencias y arranca Laravel + Vite)
+docker compose up -d --build
+
+# 4. Generar APP_KEY (obligatorio; sin esto Laravel responde 500)
+docker compose exec app php artisan key:generate
+
+# 5. Ejecutar migraciones
+docker compose exec app php artisan migrate
+
+# 6. (Opcional) Cargar datos de ejemplo
+# docker compose exec app php artisan db:seed
+```
+
+Servicios disponibles:
+
+| Servicio | URL |
+|----------|-----|
+| App (Laravel) | http://localhost:8000 |
+| Vite (HMR) | http://localhost:5173 |
+| phpMyAdmin | http://localhost:8080 |
+| MySQL | `localhost:3306` |
+
+### Desarrollo local sin Docker (opcional)
+
+```bash
+# Clonar
+git clone <url-del-repositorio> Cargatel
+cd Cargatel
+
+# Instalar dependencias
+composer install
+npm install
+
+# Configurar entorno
+cp .env.example .env
+php artisan key:generate
+
+# Configurar MySQL local en .env, luego:
+php artisan migrate
+
+# Ejecutar todo (servidor + queue + Vite)
+composer run dev
+```
+
+---
+
+## Uso
+
+Comandos con Docker (contenedor `app`):
+
+| Comando | Descripción |
+|---------|-------------|
+| `docker compose up -d --build` | Levantar/reconstruir entorno de desarrollo |
+| `docker compose logs -f app` | Ver logs de Laravel/Vite |
+| `docker compose exec app php artisan <comando>` | Ejecutar comandos Artisan |
+| `docker compose exec app php artisan test --compact` | Ejecutar pruebas (Pest) |
+| `docker compose exec app npm run build` | Build de producción (→ `public/build/`) |
+| `docker compose exec app php artisan sitemap:generate` | Generar sitemap |
+| `docker compose down` | Detener contenedores |
+
+> Si ves `500` y el log muestra `No application encryption key has been specified`, falta `APP_KEY`: ejecuta `docker compose exec app php artisan key:generate`. Si cambias dependencias o el Dockerfile, reconstruye con `docker compose up -d --build`.
+
+---
+
+## Rutas
+
+| Método | Ruta | Vista | Descripción |
+|--------|------|-------|-------------|
+| GET | `/` | home/index | Página principal |
+| GET | `/cotizacion` | cotizacion/index | Formulario de cotización |
+| POST | `/cotizacion` | — | Envía la cotización por correo |
+| GET | `/flota` | flota/index | Flota y unidades |
+| GET | `/servicios` | servicios/index | Servicios de logística |
+| GET | `/nosotros` | nosotros/index | Información y contacto |
+| POST | `/contact/send` | — | Envía el formulario de contacto |
+
+---
+
+## Base de datos
+
+MySQL con las siguientes tablas:
+
+| Tabla | Descripción |
+|-------|-------------|
+| `users` | Usuarios de Laravel |
+| `cache` / `cache_locks` | Caché de la aplicación (`CACHE_STORE=database`) |
+| `jobs` / `job_batches` / `failed_jobs` | Cola de trabajos (`QUEUE_CONNECTION=database`) |
+| `sessions` | Sesiones (`SESSION_DRIVER=database`) |
+| `cotizacions` | Registro base de cotizaciones |
+| `nosotros` | Registro base de la sección Nosotros |
+
+La aplicación depende de las migraciones de sesión, caché y cola, por lo que `php artisan migrate` es obligatorio en el primer arranque.
+
+---
+
+## Correo
+
+Los formularios de **cotización** y **contacto** envían correo de forma **síncrona**:
+
+- `CotizacionController` → `App\Mail\CotizacionMail` (cliente + copia a `ventas@cargatel.com.mx`)
+- `NosotrosController` → plantilla `resources/views/emails/contact.blade.php`
+
+Con la configuración por defecto (`MAIL_MAILER=log`) los correos se escriben en `storage/logs/laravel.log`. Para probar el envío real, ajusta en `.env`:
+
+```env
+MAIL_MAILER=smtp
+MAIL_HOST=smtp.tu-proveedor.com
+MAIL_PORT=587
+MAIL_USERNAME=
+MAIL_PASSWORD=
+MAIL_FROM_ADDRESS="no-reply@cargatel.com.mx"
+```
+
+---
+
+## Sitemap
+
+```bash
+docker compose exec app php artisan sitemap:generate
+```
+
+Genera `public/sitemap.xml` con las rutas `home`, `cotizacion`, `flota`, `servicios` y `nosotros`. La URL base se toma de `APP_URL`, así que en producción debe apuntar al dominio real.
+
+---
+
+## Variables de entorno
+
+### Desarrollo (`.env`)
+
+| Variable | Descripción |
+|----------|-------------|
+| `APP_KEY` | Clave de Laravel |
+| `APP_URL` | URL base de la aplicación |
+| `DB_HOST` | Host de MySQL (`mysql` en Docker) |
+| `DB_DATABASE` | Nombre de la base de datos (`cargatel`) |
+| `DB_USERNAME` | Usuario de MySQL |
+| `DB_PASSWORD` | Contraseña de MySQL |
+| `DB_ROOT_PASSWORD` | Contraseña root de MySQL (solo Docker) |
+| `MAIL_MAILER` | Driver de correo (`log` en desarrollo) |
+| `SESSION_DRIVER` | Driver de sesión (`database`) |
+| `QUEUE_CONNECTION` | Driver de cola (`database`) |
+| `CACHE_STORE` | Driver de caché (`database`) |
+
+---
+
+## Despliegue
+
+El repositorio no define todavía un pipeline de CI/CD. Para producción:
+
+1. `composer install --no-dev --optimize-autoloader`
+2. `npm ci && npm run build`
+3. Configurar `.env` de producción (sin secretos en el repositorio)
+4. `php artisan migrate --force`
+5. `php artisan optimize`
+6. Servir `public/` con el dominio configurado en `APP_URL`
+
+---
+
+## Seguridad
+
+Nunca subir al repositorio:
+
+- `.env` con credenciales reales
+- `APP_KEY`
+- Credenciales de MySQL
+- Credenciales SMTP
+- Tokens de acceso
+
+---
+
+## Contribución
+
+Las contribuciones son bienvenidas. Para cambios grandes, por favor abre un issue primero.
+
+1. Haz fork del repositorio
+2. Crea una rama para tu feature (`git checkout -b feature/nueva-funcionalidad`)
+3. Haz commit de tus cambios (`git commit -m 'Agregar nueva funcionalidad'`)
+4. Push a la rama (`git push origin feature/nueva-funcionalidad`)
+5. Abre un Pull Request
+
+---
+
+## Licencia
+
+Distribuido bajo la licencia MIT. Consulta [LICENSE](LICENSE) para más información.
+
+---
+
+**Desarrollado por Saul Reyna Guerra**
